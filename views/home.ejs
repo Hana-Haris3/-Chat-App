@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Start Chatting</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    body {
+      background: #776d56;
+    }
+    .user-list-item {
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+    }
+    .user-list-item:hover {
+      transform: scale(1.01);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .btn-custom {
+      background-color: #776d56;
+    }
+    .btn-custom:hover {
+      background-color: #1a1815;
+      color: aliceblue;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 text-center mb-4">
+        <h1 class="display-4 fw-bold" style="color: beige;">📨 Start Texting</h1>
+        <p class="lead text-custom" style="color: antiquewhite;">Logged in as <span class="fw-semibold text-custom" style="color: rgb(82, 61, 35);"><%= user %></span></p>
+      </div>
+
+      <div class="col-12 col-md-10 col-lg-8">
+        <div class="card shadow-sm">
+          <div class="card-header bg-custom text-white" style="background-color: rgb(51, 39, 25);">
+            <h5 class="mb-0">Available Users</h5>
+          </div>
+          <ul class="list-group list-group-flush">
+            <% users.forEach((i) => { %>
+              <li class="list-group-item d-flex justify-content-between align-items-center user-list-item">
+                <div class="fw-semibold"><%= i.name %></div>
+                <a href="/chat?me=<%= user %>&rec=<%= i.username %>" class="btn btn-custom btn-sm">
+                  <i class="bi bi-chat-dots"></i> Chat
+                </a>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body>
+</html>
